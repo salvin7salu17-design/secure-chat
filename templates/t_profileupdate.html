@@ -1,0 +1,55 @@
+{% load static %}
+{% include 'header.html' %}
+
+<!-- Start page content --> 
+
+<div class="container">     
+    <div class="row my-4 my-md-5">
+         <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2"> 
+            <h3 class="font-35 font-weight-bold fables-second-text-color text-center mb-3">Team Profile update</h3>
+            <p class="fables-forth-text-color text-center">Remote Team Collaboration Tool</p>
+             
+         </div>   
+     </div>    
+    <div class="row overflow-hidden">
+        <div class="col-12 wow slideInLeft" data-wow-duration="1.5s">
+            <form class="fables-contact-form" method="post" action="addteam_update">
+                {% csrf_token %}
+              <div class="form-row">
+                  <div class="form-group col-md-6">
+                      <input type="text" class="form-control p-3 rounded-0" name="deptname" value="{{result.deptname}}" required  placeholder="Department Name">   
+                  </div>
+                  <div class="form-group col-md-6">
+                      <input type="number" min="1" class="form-control p-3 rounded-0" name="memb" value="{{result.no_membrs}}" required  placeholder="Total Members">  
+                  </div> 
+              </div>
+              <div class="form-row">
+                  <div class="form-group col-md-6">
+                      <input type="email" class="form-control p-3 rounded-0" name="email" value="{{result.email}}"  required placeholder="Email"> 
+                  </div>
+                  <div class="form-group col-md-6">
+                      <input type="text" class="form-control p-3 rounded-0" required pattern="[0-9]{10}"  value="{{result.phone}}"  title='Enter 10 digits' name="phone" placeholder="Contact Number"> 
+                  </div> 
+              </div> 
+              <div class="form-row"> 
+                   <div class="form-group col-md-12">
+                    <input type="text" class="form-control p-3 rounded-0" required pattern="[0-9]{4}" title='Enter 4 digits'  value="{{result.password}}"   name="password" placeholder="Password"> 
+                </div> 
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-12 text-center">
+                    <button type="submit" class="btn fables-second-background-color fables-btn-rounded white-color px-7 font-20 py-2">Update</button>
+                </div>
+              </div>
+            </form>
+            
+               
+        </div>
+            
+    </div> 
+</div> 
+   
+<!-- /End page content -->
+
+{% load static %}
+{% include 'footer.html' %}

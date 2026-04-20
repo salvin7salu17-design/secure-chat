@@ -1,0 +1,77 @@
+{% load static %}
+{% include 'header.html' %}
+
+{% if alert_message %}
+<script>
+    alert('{{alert_message}}')
+</script>
+{% endif %}
+<!-- Start page content --> 
+<style>
+    .table-container {
+        width: 100%;
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    table, th, td {
+        border: 1px solid #000;
+    }
+
+    th {
+        background-color: #eb5656; /* Header background color */
+        color: #fff; /* Header text color */
+        text-align: center;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2; /* Even row background color */
+    }
+
+    tr:nth-child(odd) {
+        background-color: #e0e0e0; /* Odd row background color */
+    }
+
+    th, td {
+        padding: 10px;
+    }
+</style>
+<div class="container">     
+    <div class="row my-4 my-md-5">
+         <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2"> 
+            <h3 class="font-35 font-weight-bold fables-second-text-color text-center mb-3">Video Conference</h3>
+            <p class="fables-forth-text-color text-center">Remote Team Collaboration Tool</p>
+             
+         </div>   
+     </div>    
+     <div class="row overflow-hidden">
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>Subject</th>
+                    <th> Date & Time</th>
+                  
+                    <th>Click Link to Join</th>
+                </tr>
+                {% for i in result %}
+                <tr>
+                    <td>{{i.subject}}</td>
+                    <td>{{i.date}}</td>
+                    <td><a target="_blank" href="{{i.link}}">{{i.link}}</a></td>
+                  
+                   
+
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div> 
+   
+<!-- /End page content -->
+
+{% load static %}
+{% include 'footer.html' %}

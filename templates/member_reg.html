@@ -1,0 +1,56 @@
+{% load static %}
+{% include 'header.html' %}
+
+<!-- Start page content --> 
+
+<div class="container">     
+    <div class="row my-4 my-md-5">
+         <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2"> 
+            <h3 class="font-35 font-weight-bold fables-second-text-color text-center mb-3">Member Registration</h3>
+            <p class="fables-forth-text-color text-center">Remote Team Collaboration Tool</p>
+             
+         </div>   
+     </div>    
+    <div class="row overflow-hidden">
+        <div class="col-12 wow slideInLeft" data-wow-duration="1.5s">
+            <form class="fables-contact-form" method="post" action="addmember">
+                {% csrf_token %}
+              <div class="form-row">
+                  <div class="form-group col-md-6">
+                      <input type="text" class="form-control p-3 rounded-0" name="deptname" required  placeholder="Member Name">   
+                  </div>
+                  <div class="form-group col-md-6">
+                    <textarea class="form-control p-3 rounded-0" placeholder="Address" required name="address" rows="4"></textarea>
+               </div> 
+              </div>
+              <div class="form-row">
+                  <div class="form-group col-md-6">
+                      <input type="email" class="form-control p-3 rounded-0" name="email" required placeholder="Email"> 
+                  </div>
+                  <div class="form-group col-md-6">
+                      <input type="text" class="form-control p-3 rounded-0" required pattern="[0-9]{10}" title='Enter 10 digits' name="phone" placeholder="Contact Number"> 
+                  </div> 
+              </div> 
+              <div class="form-row"> 
+         
+                <div class="form-group col-md-12">
+                    <input type="password" class="form-control p-3 rounded-0" required pattern="[0-9]{4}" title='Enter 4 digits'  name="password" placeholder="Password"> 
+                </div> 
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-12 text-center">
+                    <button type="submit" class="btn fables-second-background-color fables-btn-rounded white-color px-7 font-20 py-2">Register</button>
+                </div>
+              </div>
+            </form>
+            
+               
+        </div>
+            
+    </div> 
+</div> 
+   
+<!-- /End page content -->
+
+{% load static %}
+{% include 'footer.html' %}

@@ -1,0 +1,38 @@
+{% load static %}
+{% include 'header.html' %}
+
+<!-- Start page content --> 
+
+<div class="container">     
+    <div class="row my-4 my-md-5">
+         <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2"> 
+            <h3 class="font-35 font-weight-bold fables-second-text-color text-center mb-3">Team Profile</h3>
+            <p class="fables-forth-text-color text-center">Remote Team Collaboration Tool</p>
+             
+         </div>   
+     </div> 
+    
+     <div class="row overflow-hidden mb-lg-5">
+       
+        <div class="col-12 col-sm-12 col-lg-12 text-center mb-4 mb-lg-0 wow bounceInDown" data-wow-duration="2s" data-wow-delay=".4s">
+           <div class="table-block table-border-light py-5 fables-second-hover-border">
+               <h2 class="fables-second-text-color font-35 font-weight-bold position-relative">{{result.deptname}}<span class="table-badge fables-fifth-text-color position-absolute"></span></h2>
+               <h2 class="fables-forth-text-color text-center font-weight-bold table-title fables-third-after position-relative font-17">Team Details</h2> 
+               <p class="fables-forth-text-color my-4 px-4 line-height-large font-15">
+               Number of Members : {{result.no_membrs}}<br>
+               Email : {{result.email}}<br>
+               Phone : {{result.phone}}<br>
+               </p>
+               <a href="updatepro_t" class="btn fables-second-background-color white-color white-color-hover fables-btn-rounded px-5 py-2  btn-bg-hover ">
+                Update
+               </a>
+           </div>
+            
+        </div>
+        
+    </div>  
+</div> 
+   
+<!-- /End page content -->
+
+{% include 'footer.html' %}

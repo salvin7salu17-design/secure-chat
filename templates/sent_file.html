@@ -1,0 +1,53 @@
+{% load static %}
+{% include 'header.html' %}
+
+<!-- Start page content --> 
+<script type="text/javascript" src="https://code.jquery.com/jquery-1.7.2.min.js"></script>
+
+<div class="container">     
+    <div class="row my-4 my-md-5">
+         <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2"> 
+            <h3 class="font-35 font-weight-bold fables-second-text-color text-center mb-3">Send Files to member</h3>
+            <p class="fables-forth-text-color text-center">Remote Team Collaboration Tool</p>
+             
+         </div>   
+     </div>    
+    <div class="row overflow-hidden">
+        <div class="col-12 wow slideInLeft" data-wow-duration="1.5s">
+            <form class="fables-contact-form" method="post" action="addfile" enctype="multipart/form-data">
+                {% csrf_token %}
+              <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label for="">Member Name</label>
+                      <input type="text" class="form-control p-3 rounded-0" name="mem_name" readonly value="{{result.name}}">   
+                      <input type="hidden" class="form-control p-3 rounded-0" name="mem_id"  value="{{result.id}}">   
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="">Document Name</label>
+                      <input type="text"  class="form-control p-3 rounded-0" name="name" required  placeholder="Document Name">  
+                  </div> 
+              </div>
+             
+              <div class="form-row"> 
+                   <div class="form-group col-md-12">
+                    <label for="">File</label>
+                    <input type="file"  class="form-control p-3 rounded-0" name="userfile" required  >             
+                   </div> 
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-12 text-center">
+                    <button type="submit" class="btn fables-second-background-color fables-btn-rounded white-color px-7 font-20 py-2">Submit</button>
+                </div>
+              </div>
+            </form>
+            
+               
+        </div>
+            
+    </div> 
+</div> 
+   
+<!-- /End page content -->
+
+{% load static %}
+{% include 'footer.html' %}

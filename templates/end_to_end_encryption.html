@@ -1,0 +1,44 @@
+{% load static %}
+{% include 'header.html' %}
+
+<!-- Start page content --> 
+
+<div class="container">     
+    <div class="row my-4 my-md-5">
+         <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2"> 
+            <h3 class="font-35 font-weight-bold fables-second-text-color text-center mb-3">End-to-End Not Encrypted</h3>
+            <p class="fables-forth-text-color text-center">Remote Team Collaboration Tool</p>
+             
+         </div>   
+     </div>    
+    <div class="row overflow-hidden">
+        <div class="col-12 wow slideInLeft" data-wow-duration="1.5s">
+            <form class="fables-contact-form" method="post" action="">
+                {% csrf_token %}
+             
+              <div class="form-row">
+                  <!-- <div class="form-group col-md-6">
+                      <input type="email" class="form-control p-3 rounded-0"required name="email" placeholder="Email"> 
+                  </div>
+                  <div class="form-group col-md-6">
+                    <input type="password" class="form-control p-3 rounded-0" required  name="password" placeholder="Password"> 
+                </div>  -->
+              </div> 
+              
+              <div class="form-row">
+                <div class="form-group col-md-12 text-center">
+                    <button type="submit" class="btn fables-second-background-color fables-btn-rounded white-color px-7 font-20 py-2">end to end not encrypted</button>
+                </div>
+              </div>
+            </form>
+            
+               
+        </div>
+            
+    </div> 
+</div> 
+   
+<!-- /End page content -->
+
+
+{% include 'footer.html' %}
